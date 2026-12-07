@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>수업 자료 아카이브</title>
+<meta name="description" content="웹교과서, 수업 교안, 실습 웹앱, 활동지를 영역별로 모은 수업 자료실">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📚</text></svg>">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+  :root{
+    --paper:#f7f3ea;
+    --paper-2:#efe8d8;
+    --card:#fffdf8;
+    --ink:#1f2b27;
+    --ink-soft:#5d6a64;
+    --line:#e3dac6;
+    --accent:#2f6b5a;
+    --accent-soft:#e3efe9;
+    --gold:#b8862f;
+    --shadow:0 1px 0 rgba(0,0,0,.03), 0 8px 24px rgba(60,48,20,.08);
+    --shadow-up:0 1px 0 rgba(0,0,0,.03), 0 16px 36px rgba(60,48,20,.16);
+    --serif:"Noto Serif KR","Nanum Myeongjo","AppleMyungjo","Batang",serif;
+    --sans:"Pretendard Variable","Pretendard","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{
+    font-family:var(--sans);color:var(--ink);line-height:1.55;
+    background:
+      radial-gradient(900px 500px at 0% -10%, #e6efe7 0%, transparent 60%),
+      radial-gradient(800px 480px at 100% 0%, #f6e5cf 0%, transparent 55%),
+      var(--paper);
+    min-height:100vh;-webkit-font-smoothing:antialiased;word-break:keep-all;
+  }
+  a{color:inherit}
+  .wrap{max-width:1140px;margin:0 auto;padding:44px 22px 70px}
+
+  /* ─── 머리 ─── */
+  .hero{display:grid;grid-template-columns:1fr auto;gap:28px;align-items:end;
+        padding-bottom:26px;border-bottom:2px solid var(--ink);margin-bottom:26px}
+  .badge{display:inline-block;font-size:13px;font-weight:700;letter-spacing:.04em;
+         color:var(--accent);background:var(--accent-soft);padding:6px 12px;border-radius:6px;margin-bottom:14px}
+  h1{font-family:var(--serif);font-weight:800;font-size:clamp(30px,5.2vw,50px);line-height:1.12;
+     margin:0 0 12px;letter-spacing:-.02em}
+  h1 em{font-style:normal;color:var(--accent);
+        background:linear-gradient(transparent 62%, #f3d9a4 62%, #f3d9a4 92%, transparent 92%)}
+  .subtitle{margin:0;color:var(--ink-soft);font-size:16px;max-width:620px}
+  .owner{margin-top:10px;font-size:14px;color:var(--ink-soft)}
+  .owner b{color:var(--ink)}
+  .stats{display:flex;gap:10px}
+  .stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 16px;
+        min-width:96px;text-align:center;box-shadow:var(--shadow)}
+  .stat .num{display:block;font-family:var(--serif);font-size:28px;font-weight:800;line-height:1.1}
+  .stat .lbl{font-size:12.5px;color:var(--ink-soft);font-weight:600}
+
+  /* ─── 이용 안내 ─── */
+  .guide{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:24px}
+  .g-step{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:15px 17px;position:relative}
+  .g-step h3{margin:0 0 6px;font-size:15px;font-weight:800;display:flex;gap:8px;align-items:center}
+  .g-step .n{width:24px;height:24px;border-radius:50%;background:var(--ink);color:var(--paper);
+             font-size:12.5px;display:grid;place-items:center;flex:none}
+  .g-step p{margin:0;font-size:14px;color:var(--ink-soft)}
+  .license{grid-column:1/-1;font-size:13.5px;color:var(--ink-soft);padding:10px 14px;border-radius:10px;
+           border:1px dashed var(--line);background:rgba(255,255,255,.5)}
+
+  /* ─── 도구 줄 ─── */
+  .toolbar{position:sticky;top:0;z-index:5;margin:0 -22px 6px;padding:12px 22px;
+           background:color-mix(in srgb, var(--paper) 88%, transparent);backdrop-filter:blur(8px);
+           border-bottom:1px solid transparent;transition:border-color .2s}
+  .toolbar.stuck{border-bottom-color:var(--line)}
+  .tb-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+  .search{position:relative;flex:1 1 300px}
+  .search input{width:100%;font:inherit;font-size:15px;padding:12px 40px 12px 42px;border-radius:12px;
+                border:1px solid var(--line);background:var(--card);color:var(--ink);outline:none;box-shadow:var(--shadow)}
+  .search input:focus{border-color:var(--accent);box-shadow:0 0 0 4px var(--accent-soft)}
+  .search svg{position:absolute;left:14px;top:50%;transform:translateY(-50%);opacity:.5}
+  .search kbd{position:absolute;right:12px;top:50%;transform:translateY(-50%);font:600 12px var(--sans);
+              color:var(--ink-soft);border:1px solid var(--line);border-radius:5px;padding:1px 6px;background:var(--paper)}
+  select{font:inherit;font-size:14px;font-weight:600;padding:11px 12px;border-radius:12px;border:1px solid var(--line);
+         background:var(--card);color:var(--ink);cursor:pointer}
+  .chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}
+  .chip{font:inherit;font-size:13.5px;font-weight:600;padding:7px 13px;border-radius:999px;cursor:pointer;
+        border:1px solid var(--line);background:var(--card);color:var(--ink-soft);transition:.15s;display:inline-flex;gap:6px;align-items:center}
+  .chip .sw{width:9px;height:9px;border-radius:3px;background:var(--c,var(--ink))}
+  .chip:hover{border-color:var(--c,var(--ink));color:var(--ink)}
+  .chip[aria-pressed="true"]{background:var(--c,var(--ink));border-color:var(--c,var(--ink));color:#fff}
+  .chip[aria-pressed="true"] .sw{background:#fff}
+  .chip .cnt{opacity:.7;font-weight:500}
+
+  /* ─── 칸 ─── */
+  .section{margin-top:34px}
+  .sec-head{display:flex;align-items:baseline;gap:12px;margin:0 0 14px;padding-bottom:8px;border-bottom:1px solid var(--line)}
+  .sec-head h2{font-family:var(--serif);font-size:22px;margin:0;font-weight:800;display:flex;align-items:center;gap:10px}
+  .sec-head h2::before{content:"";width:12px;height:12px;border-radius:3px;background:var(--c)}
+  .sec-head .desc{color:var(--ink-soft);font-size:14px}
+  .sec-head .count{margin-left:auto;color:var(--ink-soft);font-size:13.5px;font-weight:600}
+
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
+  .card{position:relative;display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);
+        border-radius:14px;padding:18px 18px 14px 22px;box-shadow:var(--shadow);transition:transform .18s, box-shadow .18s;overflow:hidden}
+  .card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:6px;background:var(--c)}
+  .card:hover{transform:translateY(-3px);box-shadow:var(--shadow-up)}
+  .card .top{display:flex;align-items:flex-start;gap:12px;margin-bottom:10px}
+  .card .ico{width:46px;height:46px;border-radius:12px;display:grid;place-items:center;font-size:24px;flex:none;
+             background:color-mix(in srgb, var(--c) 13%, white)}
+  .card .kind{margin-left:auto;font-size:12px;font-weight:700;padding:4px 9px;border-radius:6px;white-space:nowrap;
+              color:var(--c);background:color-mix(in srgb, var(--c) 10%, white);border:1px solid color-mix(in srgb, var(--c) 25%, white)}
+  .card h3{margin:0 0 6px;font-size:16.5px;font-weight:800;line-height:1.35}
+  .card h3 a{text-decoration:none}
+  .card h3 a::after{content:"";position:absolute;inset:0;z-index:1}   /* 카드 전체가 눌리게 */
+  .card h3 a:focus-visible{outline:none}
+  .card:has(h3 a:focus-visible){outline:3px solid var(--accent);outline-offset:2px}
+  .card p{margin:0 0 12px;font-size:14px;color:var(--ink-soft);flex:1}
+  .tags{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:12px}
+  .tag{font-size:12px;color:var(--ink-soft);background:var(--paper);border:1px solid var(--line);border-radius:5px;padding:2px 7px}
+  .foot{display:flex;align-items:center;gap:8px;padding-top:10px;border-top:1px dashed var(--line);font-size:12.5px;color:var(--ink-soft)}
+  .foot .date{display:inline-flex;gap:5px;align-items:center}
+  .new{font-size:11px;font-weight:800;color:#fff;background:var(--gold);border-radius:4px;padding:1px 6px;letter-spacing:.04em}
+  .foot .acts{margin-left:auto;display:flex;gap:6px}
+  .act{position:relative;z-index:2;font:inherit;font-size:12.5px;font-weight:700;text-decoration:none;cursor:pointer;
+       padding:5px 9px;border-radius:7px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+  .act:hover{border-color:var(--c);color:var(--c)}
+  .act.primary{background:var(--c);border-color:var(--c);color:#fff}
+  .act.primary:hover{filter:brightness(1.08);color:#fff}
+
+  mark{background:#f3d9a4;color:inherit;border-radius:2px;padding:0 1px}
+  .empty{display:none;text-align:center;padding:60px 10px;color:var(--ink-soft)}
+  .empty.show{display:block}
+  .empty b{display:block;font-family:var(--serif);font-size:22px;color:var(--ink);margin-bottom:6px}
+
+  footer{margin-top:60px;padding-top:22px;border-top:2px solid var(--ink);display:flex;flex-wrap:wrap;gap:8px 20px;
+         font-size:13.5px;color:var(--ink-soft)}
+  footer .sp{flex:1}
+  footer a{color:var(--accent);font-weight:600}
+
+  @media (max-width:760px){
+    .hero{grid-template-columns:1fr}
+    .stats{justify-content:flex-start}
+    .guide{grid-template-columns:1fr}
+    .search kbd{display:none}
+  }
+  @media (prefers-reduced-motion:reduce){ .card,.card:hover{transition:none;transform:none} }
+  @media print{
+    .toolbar,.guide,.acts{display:none}
+    body{background:#fff}
+    .card{break-inside:avoid;box-shadow:none}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <div>
+      <span class="badge" id="badge"></span>
+      <h1 id="title"></h1>
+      <p class="subtitle" id="subtitle"></p>
+      <div class="owner" id="owner"></div>
+    </div>
+    <div class="stats" aria-label="자료실 현황">
+      <div class="stat"><span class="num" id="sTotal">0</span><span class="lbl">공개 자료</span></div>
+      <div class="stat"><span class="num" id="sCats">0</span><span class="lbl">영역</span></div>
+      <div class="stat"><span class="num" id="sRecent">-</span><span class="lbl">최근 업데이트</span></div>
+    </div>
+  </header>
+
+  <section class="guide" aria-label="이용 안내">
+    <div class="g-step"><h3><span class="n">1</span>찾기</h3>
+      <p>영역 단추로 거르거나 이름·설명·태그로 검색하세요. <b>/</b> 키를 누르면 검색창으로 갑니다.</p></div>
+    <div class="g-step"><h3><span class="n">2</span>수업에 쓰기</h3>
+      <p>카드를 누르면 새 탭에서 열립니다. 주소를 학생에게 나눠 주거나 수업 화면에 띄워 쓰세요.</p></div>
+    <div class="g-step"><h3><span class="n">3</span>함께 다듬기</h3>
+      <p>틀린 곳이나 아이디어가 있으면 카드의 <b>💡 제안</b>으로 알려 주세요. 고친 자료는 날짜가 바뀝니다.</p></div>
+    <div class="license" id="license"></div>
+  </section>
+
+  <div class="toolbar" id="toolbar">
+    <div class="tb-row">
+      <label class="search">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <input id="q" type="search" placeholder="자료 이름, 설명, 태그로 검색…" autocomplete="off" aria-label="자료 검색">
+        <kbd>/</kbd>
+      </label>
+      <select id="kind" aria-label="자료 종류"></select>
+      <select id="sort" aria-label="정렬">
+        <option value="section">영역별로 보기</option>
+        <option value="recent">최근 업데이트순</option>
+        <option value="name">이름순</option>
+      </select>
+    </div>
+    <div class="chips" id="chips" role="group" aria-label="영역 거르기"></div>
+  </div>
+
+  <main id="list" aria-live="polite"></main>
+  <div class="empty" id="empty"><b>찾는 자료가 없어요</b>다른 낱말로 검색하거나 거르기를 풀어 보세요.</div>
+
+  <footer>
+    <span id="copy"></span>
+    <span class="sp"></span>
+    <span id="contact"></span>
+  </footer>
+</div>
+
+<script src="data.js"></script>
+<script>
+(() => {
+  const $ = s => document.querySelector(s);
+  const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
+  const catById = Object.fromEntries(CATEGORIES.map(c => [c.id, c]));
+  const today = new Date(); today.setHours(0,0,0,0);
+  const daysAgo = d => d ? Math.floor((today - new Date(d + "T00:00:00")) / 864e5) : Infinity;
+  const fmt = d => d ? d.replaceAll("-", ".") : "";
+
+  // ─── 머리·바닥 채우기 ───
+  document.title = `${SITE.titleA} ${SITE.titleB}`.trim() + (SITE.owner ? ` · ${SITE.owner}` : "");
+  $("#badge").textContent = SITE.badge;
+  $("#title").innerHTML = `${esc(SITE.titleA)} <em>${esc(SITE.titleB)}</em>`;
+  $("#subtitle").textContent = SITE.subtitle;
+  $("#owner").innerHTML = SITE.owner ? `만든 사람 · <b>${esc(SITE.owner)}</b>` : "";
+  $("#license").innerHTML = `📜 <b>이용 범위</b> — ${esc(SITE.license)}`;
+  $("#copy").textContent = `© ${today.getFullYear()} ${SITE.owner} · 수업 자료 아카이브`;
+  const links = [];
+  if (SITE.email)  links.push(`✉️ <a href="mailto:${esc(SITE.email)}">${esc(SITE.email)}</a>`);
+  if (SITE.github) links.push(`🐙 <a href="${esc(SITE.github)}" target="_blank" rel="noopener">GitHub</a>`);
+  $("#contact").innerHTML = links.join(" · ");
+
+  // ─── 현황 ───
+  const used = new Set(ITEMS.map(i => i.cat));
+  $("#sTotal").textContent = ITEMS.length;
+  $("#sCats").textContent = CATEGORIES.filter(c => used.has(c.id)).length;
+  const latest = ITEMS.map(i => i.updated).filter(Boolean).sort().pop();
+  if (latest) $("#sRecent").textContent = latest.slice(5).replace("-", ".");
+
+  // ─── 거르기 단추·종류 고르기 ───
+  const countBy = id => ITEMS.filter(i => i.cat === id).length;
+  $("#chips").innerHTML =
+    `<button class="chip" data-cat="" aria-pressed="true">전체 <span class="cnt">${ITEMS.length}</span></button>` +
+    CATEGORIES.filter(c => used.has(c.id)).map(c =>
+      `<button class="chip" data-cat="${esc(c.id)}" style="--c:${esc(c.color)}" aria-pressed="false"><span class="sw"></span>${esc(c.chip)} <span class="cnt">${countBy(c.id)}</span></button>`
+    ).join("");
+  const usedKinds = [...new Set(ITEMS.map(i => i.kind))];
+  $("#kind").innerHTML = `<option value="">모든 종류</option>` +
+    usedKinds.map(k => `<option value="${esc(k)}">${esc(KINDS[k]?.icon || "")} ${esc(KINDS[k]?.label || k)}</option>`).join("");
+
+  // ─── 상태(주소 #뒤에 저장 → 링크로 공유 가능) ───
+  const state = { q: "", cat: "", kind: "", sort: "section" };
+  const readHash = () => {
+    const p = new URLSearchParams(location.hash.slice(1));
+    state.q = p.get("q") || ""; state.cat = p.get("cat") || "";
+    state.kind = p.get("kind") || ""; state.sort = p.get("sort") || "section";
+  };
+  const writeHash = () => {
+    const p = new URLSearchParams();
+    for (const k of ["q","cat","kind"]) if (state[k]) p.set(k, state[k]);
+    if (state.sort !== "section") p.set("sort", state.sort);
+    const h = p.toString();
+    history.replaceState(null, "", h ? "#" + h : location.pathname + location.search);
+  };
+
+  // ─── 검색 ───
+  const norm = s => String(s || "").toLowerCase().replace(/\s+/g, "");
+  const hay = i => norm([i.title, i.desc, (i.tags||[]).join(" "), KINDS[i.kind]?.label, catById[i.cat]?.name, i.grade].join(" "));
+  const hl = (text, q) => {
+    const t = esc(text);
+    if (!q) return t;
+    const words = q.trim().split(/\s+/).filter(Boolean).map(w => esc(w).replace(/[.*+?^${}()|[\]\\]/g, "\\$&"));
+    return words.length ? t.replace(new RegExp(`(${words.join("|")})`, "gi"), "<mark>$1</mark>") : t;
+  };
+
+  const suggestLink = i => {
+    if (!SITE.email) return "";
+    const subj = `[자료 제안] ${i.title}`;
+    const body = `자료: ${i.title}\n주소: ${i.url}\n\n■ 어느 화면에서:\n■ 무엇이:\n■ 이렇게 바뀌면 좋겠어요:\n\n(수업 후기도 환영합니다 — 어느 학년, 어떤 수업에서 쓰셨나요?)`;
+    return `mailto:${SITE.email}?subject=${encodeURIComponent(subj)}&body=${encodeURIComponent(body)}`;
+  };
+
+  const card = i => {
+    const c = catById[i.cat] || { color: "#555" };
+    const k = KINDS[i.kind] || { label: i.kind || "자료" };
+    const d = daysAgo(i.updated);
+    const sl = suggestLink(i);
+    return `<article class="card" style="--c:${esc(c.color)}">
+      <div class="top">
+        <div class="ico" aria-hidden="true">${esc(i.icon || k.icon || "📄")}</div>
+        <span class="kind">${esc(k.label)}</span>
+      </div>
+      <h3><a href="${esc(i.url)}" target="_blank" rel="noopener">${hl(i.title, state.q)}</a></h3>
+      <p>${hl(i.desc, state.q)}</p>
+      ${(i.tags?.length || i.grade) ? `<div class="tags">${(i.tags||[]).map(t => `<span class="tag">#${hl(t, state.q)}</span>`).join("")}</div>` : ""}
+      <div class="foot">
+        <span class="date">${i.updated ? `🕒 ${fmt(i.updated)}` : ""} ${d <= SITE.newDays ? `<span class="new">NEW</span>` : ""}</span>
+        <span class="acts">
+          ${i.extra ? `<a class="act primary" href="${esc(i.extra.url)}" target="_blank" rel="noopener">${esc(i.extra.label)}</a>` : ""}
+          ${sl ? `<a class="act" href="${sl}" title="오류·아이디어·수업 후기 보내기">💡 제안</a>` : ""}
+        </span>
+      </div>
+    </article>`;
+  };
+
+  const render = () => {
+    const q = norm(state.q);
+    const words = state.q.trim().split(/\s+/).filter(Boolean).map(norm);
+    let rows = ITEMS.filter(i =>
+      (!state.cat || i.cat === state.cat) &&
+      (!state.kind || i.kind === state.kind) &&
+      (!q || words.every(w => hay(i).includes(w)))
+    );
+    let html = "";
+    if (state.sort === "section") {
+      for (const c of CATEGORIES) {
+        const list = rows.filter(i => i.cat === c.id);
+        if (!list.length) continue;
+        html += `<section class="section" style="--c:${esc(c.color)}" aria-labelledby="h-${esc(c.id)}">
+          <div class="sec-head"><h2 id="h-${esc(c.id)}">${esc(c.name)}</h2>
+          ${c.desc ? `<span class="desc">${esc(c.desc)}</span>` : ""}
+          <span class="count">${list.length}개</span></div>
+          <div class="grid">${list.map(card).join("")}</div></section>`;
+      }
+    } else {
+      rows = [...rows].sort(state.sort === "recent"
+        ? (a, b) => (b.updated || "").localeCompare(a.updated || "")
+        : (a, b) => a.title.localeCompare(b.title, "ko"));
+      if (rows.length) html = `<section class="section"><div class="sec-head"><h2 style="--c:var(--ink)">${state.sort === "recent" ? "최근 업데이트순" : "이름순"}</h2><span class="count">${rows.length}개</span></div><div class="grid">${rows.map(card).join("")}</div></section>`;
+    }
+    $("#list").innerHTML = html;
+    $("#empty").classList.toggle("show", !rows.length);
+    document.querySelectorAll(".chip").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.cat === state.cat)));
+    $("#q").value = state.q; $("#kind").value = state.kind; $("#sort").value = state.sort;
+  };
+
+  const update = patch => { Object.assign(state, patch); writeHash(); render(); };
+  $("#q").addEventListener("input", e => update({ q: e.target.value }));
+  $("#kind").addEventListener("change", e => update({ kind: e.target.value }));
+  $("#sort").addEventListener("change", e => update({ sort: e.target.value }));
+  $("#chips").addEventListener("click", e => {
+    const b = e.target.closest(".chip"); if (!b) return;
+    update({ cat: b.dataset.cat === state.cat ? "" : b.dataset.cat });
+  });
+  document.addEventListener("keydown", e => {
+    if (e.key === "/" && document.activeElement !== $("#q")) { e.preventDefault(); $("#q").focus(); }
+    if (e.key === "Escape" && document.activeElement === $("#q")) { update({ q: "" }); }
+  });
+  new IntersectionObserver(([en]) => $("#toolbar").classList.toggle("stuck", en.intersectionRatio < 1),
+    { threshold: [1], rootMargin: "-1px 0px 0px 0px" }).observe($("#toolbar"));
+  window.addEventListener("hashchange", () => { readHash(); render(); });
+
+  readHash(); render();
+})();
+</script>
+</body>
+</html>
