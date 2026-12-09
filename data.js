@@ -64,7 +64,7 @@ const ITEMS = [
     url: "https://prompt-arena-sigma.vercel.app/", updated: "2026-11-21", tags: ["프롬프트", "인공지능 기초", "Solar", "디버깅"] },
   { cat: "ai", kind: "app", icon: "🎯", title: "Roboflow 프로젝트 — 객체 인식 직캠 만들기",
     desc: "Roboflow로 특정 인물을 찾는 객체 탐지 모델을 만들고 탐지 좌표를 직캠 제작에 연결하는 실습. 2026 AI교육 연수 포트폴리오에 기록",
-    url: "https://github.com/unono915/2026school", updated: "2026-10-16", tags: ["Roboflow", "객체 탐지", "연수"] },
+    url: "https://2026school-six.vercel.app", updated: "2026-10-16", tags: ["Roboflow", "객체 탐지", "연수"] },
   { cat: "ai", kind: "app", icon: "🦾", title: "AI 로봇팔 컨트롤러",
     desc: "Teachable Machine 이미지 모델로 아두이노 로봇팔을 움직이는 피지컬 AI 수업용 웹앱",
     url: "https://unono915.github.io/teachable_arduino/", updated: "2026-07-16", tags: ["아두이노", "Web Serial", "피지컬 컴퓨팅"] },
@@ -103,8 +103,8 @@ const ITEMS = [
     desc: "왼쪽 Alt 두 번으로 여는 우리 학교 내선 검색. 엑셀 명단을 한 번 등록하면 이름·부서·번호로 바로 찾기",
     url: "https://ssemsearch.vercel.app", updated: "2026-10-06", tags: ["내선", "업무", "윈도우"] },
   { cat: "teacher", kind: "program", icon: "📎", title: "senDock — 윈도우 파일 첨부 도우미",
-    desc: "윈도우 파일 첨부를 돕는 도구의 기술 실험 저장소. 아직 제품 앱은 없고 Electron 하네스로 검증하는 Phase 0 단계",
-    url: "https://github.com/unono915/sen_dock", updated: "2026-10-02", tags: ["윈도우", "파일 첨부", "Electron"] },
+    desc: "폴더를 오가며 찾은 자료를 펠리컨 바구니에 잠깐 모아 두고 필요한 순간 꺼내 쓰는, 선생님 곁의 작은 파일 바구니 (Windows용, 미리보기 0.1.2)",
+    url: "https://sendock.vercel.app", updated: "2026-10-02", tags: ["윈도우", "파일 첨부", "Electron"] },
 
   // ── 학생 작품·활동
   { cat: "student", kind: "gallery", icon: "🏆", title: "2025 정보·AI 윤리 포스터 갤러리",
