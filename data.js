@@ -71,6 +71,9 @@ const ITEMS = [
   { cat: "ai", kind: "game", icon: "🐺", title: "늑대, 양, 양배추 강 건너기",
     desc: "고전 강 건너기 문제로 상태와 탐색을 체험하는 퍼즐",
     url: "https://unono915.github.io/Wolf_Sheep_Cabbage/", updated: "2025-10-29", tags: ["탐색", "상태 공간", "문제 해결"] },
+  { cat: "ai", kind: "game", icon: "🔭", title: "예측 관측소",
+    desc: "기울기와 결정 경계를 직접 맞춰 보며 회귀·분류와 과적합을 체험하는 브라우저 학습 게임",
+    url: "https://unono915.github.io/ml-observatory/", updated: "2026-12-08", tags: ["회귀", "분류", "과적합", "머신러닝"] },
 
   // ── 프로그래밍
   { cat: "algo", kind: "app", icon: "🧪", title: "VPython 시뮬레이션 스튜디오",
@@ -82,6 +85,9 @@ const ITEMS = [
   { cat: "algo", kind: "app", icon: "🐍", title: "파이비쥬얼 — 파이썬 시각화 도구",
     desc: "코드를 실행하며 변수 변화와 실행 흐름을 한눈에 보는 파이썬 문법 학습 도구",
     url: "https://unono915.github.io/py_visualize/", updated: "2026-04-15", tags: ["파이썬", "변수", "실행 흐름"] },
+  { cat: "algo", kind: "game", icon: "🔧", title: "버그빌 수리공 — 파이썬으로 고치는 마을",
+    desc: "진짜 파이썬 코드를 고쳐 마을을 되살리는 고1 파이썬 문법 복습·응용 게임. 학생 코드는 브라우저에서 실제 파이썬(Pyodide)으로 실행됩니다",
+    url: "https://unono915.github.io/bugville-python/", updated: "2026-12-08", tags: ["파이썬", "문법 복습", "디버깅", "Pyodide"] },
 
   // ── 교사 업무 도구·연수
   { cat: "teacher", kind: "program", icon: "☎️", title: "쌤서치 — 교직원 내선 검색",
