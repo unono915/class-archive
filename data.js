@@ -12,6 +12,9 @@ const SITE = {
   subtitle: "정보·인공지능 수업에서 직접 만들어 쓴 웹 교안, 실습 웹앱, 수업 게임, 교사 업무 도구를 한곳에 모았습니다. 카드를 누르면 새 탭에서 열립니다.",
   email: "yoonhojiji@gmail.com",
   github: "https://github.com/unono915",
+  issues: "https://github.com/unono915/class-archive/issues",   // 「제안」이 이슈로 쌓이는 곳 (비우면 이슈 단추를 숨김)
+  tagline: "정보교육 웹 자료 모음",           // 바닥글 첫 줄 « © 이름 · 여기 »
+  hosting: "자료는 GitHub Pages(unono915.github.io)로 제공되며, 제안은 GitHub Issues에 기록됩니다.",
   license: "학교 수업 목적이면 자유롭게 쓰세요. 재배포·상업적 이용은 먼저 문의해 주세요.",
   newDays: 21,                             // 업데이트가 이 날수 안이면 NEW 표시
 };

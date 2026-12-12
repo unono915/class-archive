@@ -129,10 +129,36 @@
   .empty.show{display:block}
   .empty b{display:block;font-family:var(--serif);font-size:22px;color:var(--ink);margin-bottom:6px}
 
-  footer{margin-top:60px;padding-top:22px;border-top:2px solid var(--ink);display:flex;flex-wrap:wrap;gap:8px 20px;
-         font-size:13.5px;color:var(--ink-soft)}
-  footer .sp{flex:1}
+  footer{margin-top:60px;padding-top:24px;border-top:2px solid var(--ink);text-align:center;
+         font-size:13.5px;line-height:1.8;color:var(--ink-soft)}
+  footer .f-copy{color:var(--ink);font-weight:700}
+  footer .f-note{opacity:.85}
   footer a{color:var(--accent);font-weight:600}
+
+  /* 💡 제안 창 */
+  dialog.fb{border:none;border-radius:14px;padding:0;width:min(560px,calc(100vw - 24px));max-height:calc(100vh - 24px);
+            background:var(--paper);color:var(--ink);box-shadow:0 20px 60px rgba(0,0,0,.25)}
+  dialog.fb::backdrop{background:rgba(20,30,26,.45)}
+  .fb-head{display:flex;align-items:flex-start;gap:12px;padding:20px 22px 12px;border-bottom:1px solid var(--line)}
+  .fb-head .k{font-size:12.5px;font-weight:700;color:var(--accent)}
+  .fb-head h2{margin:2px 0 0;font-size:19px;line-height:1.35}
+  .fb-head .x{margin-left:auto;border:none;background:none;font-size:20px;cursor:pointer;color:var(--ink-soft);padding:2px 6px}
+  .fb-body{padding:14px 22px 20px}
+  .fb-tabs{display:flex;gap:6px;margin-bottom:10px}
+  .fb-tabs button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 14px;font:inherit;font-size:13.5px;cursor:pointer}
+  .fb-tabs button[aria-selected="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+  .fb-lead{margin:0 0 10px;font-size:14px;color:var(--ink-soft);line-height:1.6}
+  .fb-text{width:100%;box-sizing:border-box;min-height:220px;resize:vertical;border:1px solid var(--line);border-radius:10px;
+           padding:12px;font:14px/1.6 ui-monospace,Consolas,"Malgun Gothic",monospace;background:#fff;color:var(--ink)}
+  .fb-text:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 4px var(--accent-soft)}
+  .fb-warn{margin:8px 0 14px;font-size:13px;color:#9a4a1c}
+  .fb-acts{display:flex;flex-wrap:wrap;gap:8px}
+  .fb-acts .btn{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:#fff;color:var(--ink);
+                border-radius:9px;padding:9px 14px;font:inherit;font-size:14px;font-weight:600;cursor:pointer;text-decoration:none}
+  .fb-acts .btn.main{background:var(--accent);border-color:var(--accent);color:#fff}
+  .fb-acts .btn:hover{filter:brightness(.97)}
+  .fb-alt{margin:12px 0 0;font-size:12.5px;color:var(--ink-soft);line-height:1.6}
+  .fb-alt button{border:none;background:none;color:var(--accent);font:inherit;font-weight:700;cursor:pointer;padding:0;text-decoration:underline}
 
   @media (max-width:760px){
     .hero{grid-template-columns:1fr}
@@ -170,7 +196,7 @@
     <div class="g-step"><h3><span class="n">2</span>수업에 쓰기</h3>
       <p>카드를 누르면 새 탭에서 열립니다. 주소를 학생에게 나눠 주거나 수업 화면에 띄워 쓰세요.</p></div>
     <div class="g-step"><h3><span class="n">3</span>함께 다듬기</h3>
-      <p>틀린 곳이나 아이디어가 있으면 카드의 <b>💡 제안</b>으로 알려 주세요. 고친 자료는 날짜가 바뀝니다.</p></div>
+      <p>틀린 곳·아이디어·수업 후기는 카드의 <b>💡 제안</b>으로 남겨 주세요. 깃허브 이슈로 기록되거나 메일로 옵니다. 고친 자료는 날짜가 바뀝니다.</p></div>
     <div class="license" id="license"></div>
   </section>
 
@@ -195,11 +221,13 @@
   <div class="empty" id="empty"><b>찾는 자료가 없어요</b>다른 낱말로 검색하거나 거르기를 풀어 보세요.</div>
 
   <footer>
-    <span id="copy"></span>
-    <span class="sp"></span>
-    <span id="contact"></span>
+    <div class="f-copy" id="copy"></div>
+    <div id="contact"></div>
+    <div class="f-note" id="hosting"></div>
   </footer>
 </div>
+
+<dialog class="fb" id="fb" aria-labelledby="fbTitle"></dialog>
 
 <script src="data.js"></script>
 <script>
@@ -218,11 +246,12 @@
   $("#subtitle").textContent = SITE.subtitle;
   $("#owner").innerHTML = SITE.owner ? `만든 사람 · <b>${esc(SITE.owner)}</b>` : "";
   $("#license").innerHTML = `📜 <b>이용 범위</b> — ${esc(SITE.license)}`;
-  $("#copy").textContent = `© ${today.getFullYear()} ${SITE.owner} · 수업 자료 아카이브`;
+  $("#copy").textContent = `© ${SITE.owner} · ${SITE.tagline || "수업 자료 아카이브"}`;
   const links = [];
-  if (SITE.email)  links.push(`✉️ <a href="mailto:${esc(SITE.email)}">${esc(SITE.email)}</a>`);
+  if (SITE.email)  links.push(`✉️ 문의 · <a href="mailto:${esc(SITE.email)}">${esc(SITE.email)}</a>`);
   if (SITE.github) links.push(`🐙 <a href="${esc(SITE.github)}" target="_blank" rel="noopener">GitHub</a>`);
-  $("#contact").innerHTML = links.join(" · ");
+  $("#contact").innerHTML = links.join(" &nbsp;·&nbsp; ");
+  $("#hosting").textContent = SITE.hosting || "";
 
   // ─── 현황 ───
   const used = new Set(ITEMS.map(i => i.cat));
@@ -267,18 +296,12 @@
     return words.length ? t.replace(new RegExp(`(${words.join("|")})`, "gi"), "<mark>$1</mark>") : t;
   };
 
-  const suggestLink = i => {
-    if (!SITE.email) return "";
-    const subj = `[자료 제안] ${i.title}`;
-    const body = `자료: ${i.title}\n주소: ${i.url}\n\n■ 어느 화면에서:\n■ 무엇이:\n■ 이렇게 바뀌면 좋겠어요:\n\n(수업 후기도 환영합니다 — 어느 학년, 어떤 수업에서 쓰셨나요?)`;
-    return `mailto:${SITE.email}?subject=${encodeURIComponent(subj)}&body=${encodeURIComponent(body)}`;
-  };
+  const canSuggest = !!(SITE.email || SITE.issues);
 
   const card = i => {
     const c = catById[i.cat] || { color: "#555" };
     const k = KINDS[i.kind] || { label: i.kind || "자료" };
     const d = daysAgo(i.updated);
-    const sl = suggestLink(i);
     return `<article class="card" style="--c:${esc(c.color)}">
       <div class="top">
         <div class="ico" aria-hidden="true">${esc(i.icon || k.icon || "📄")}</div>
@@ -291,7 +314,7 @@
         <span class="date">${i.updated ? `🕒 ${fmt(i.updated)}` : ""} ${d <= SITE.newDays ? `<span class="new">NEW</span>` : ""}</span>
         <span class="acts">
           ${i.extra ? `<a class="act primary" href="${esc(i.extra.url)}" target="_blank" rel="noopener">${esc(i.extra.label)}</a>` : ""}
-          ${sl ? `<a class="act" href="${sl}" title="오류·아이디어·수업 후기 보내기">💡 제안</a>` : ""}
+          ${canSuggest ? `<button type="button" class="act" data-fb="${esc(i.url)}" title="오류·아이디어·수업 후기 남기기">💡 제안</button>` : ""}
         </span>
       </div>
     </article>`;
@@ -343,6 +366,82 @@
   new IntersectionObserver(([en]) => $("#toolbar").classList.toggle("stuck", en.intersectionRatio < 1),
     { threshold: [1], rootMargin: "-1px 0px 0px 0px" }).observe($("#toolbar"));
   window.addEventListener("hashchange", () => { readHash(); render(); });
+
+  // ─── 💡 제안 창: 쓰기 틀을 채워 ① 깃허브 이슈로 기록 ② 메일 앱 ③ 복사해서 아무 메일로 ───
+  // 쓴 글은 이 탭을 열어 둔 동안만 기억합니다. 사이트가 따로 저장하거나 보내지 않습니다.
+  const FB_MODES = {
+    idea: { tab: "💡 오류·제안", label: "제안",
+      lead: "틀린 내용, 헷갈리는 설명, 고장 난 화면, 있었으면 하는 기능 — 무엇이든 좋아요. 빈칸(-)을 채워 주세요.",
+      q: ["어느 화면에서?", "무엇이 문제였나요? / 무엇이 있으면 좋겠나요?", "어떻게 바뀌면 좋을까요?", "쓰신 환경 (예: 학교 PC 크롬, 전자칠판, 휴대폰)"] },
+    talk: { tab: "💬 수업 후기", label: "수업 후기",
+      lead: "어느 수업에서 어떻게 쓰셨는지, 학생 반응은 어땠는지 들려주세요. 다음에 고칠 때 가장 좋은 재료가 됩니다.",
+      q: ["어떤 수업에서 쓰셨나요? (학년·과목·차시)", "어떻게 쓰셨나요? (시연, 개별 실습, 과제 등)", "학생 반응은 어땠나요?", "더 있었으면 하는 것"] },
+  };
+  const fbEl = $("#fb");
+  const FB = { item: null, mode: "idea", draft: {} };
+  const fbTemplate = (i, m) => `자료: ${i.title}\n주소: ${i.url}\n\n` + FB_MODES[m].q.map((q, n) => `${n + 1}. ${q}\n- `).join("\n\n") + "\n";
+  const fbTitle = (i, m) => `[${FB_MODES[m].label}] ${i.title}`;
+
+  const fbRender = () => {
+    const i = FB.item, m = FB.mode, M = FB_MODES[m];
+    const key = i.url + "|" + m;
+    fbEl.innerHTML = `
+      <div class="fb-head">
+        <div><div class="k">함께 다듬기 · ${esc(M.label)}</div><h2 id="fbTitle">${esc(i.icon || "")} ${esc(i.title)}</h2></div>
+        <button type="button" class="x" data-fb-close aria-label="닫기">✕</button>
+      </div>
+      <div class="fb-body">
+        <div class="fb-tabs" role="tablist" aria-label="남길 글의 종류">${Object.keys(FB_MODES).map(k =>
+          `<button type="button" role="tab" aria-selected="${k === m}" data-fb-mode="${k}">${FB_MODES[k].tab}</button>`).join("")}</div>
+        <p class="fb-lead">${M.lead}</p>
+        <textarea class="fb-text" id="fbText" spellcheck="false" aria-label="남길 내용">${esc(FB.draft[key] ?? fbTemplate(i, m))}</textarea>
+        <div class="fb-warn">⚠ 학생 이름·학번 같은 <b>개인정보는 적지 말아 주세요.</b></div>
+        <div class="fb-acts">
+          ${SITE.issues ? `<a class="btn main" data-fb-issue href="#" target="_blank" rel="noopener">🐙 깃허브 이슈로 남기기</a>` : ""}
+          ${SITE.email ? `<a class="btn" data-fb-mail href="#">✉️ 메일 앱으로 보내기</a>` : ""}
+          <button type="button" class="btn" data-fb-copy>📋 내용 복사</button>
+        </div>
+        <p class="fb-alt">
+          ${SITE.issues ? `깃허브 이슈는 깃허브 계정이 필요하고, <b>누구나 볼 수 있는 공개 글</b>로 남습니다. <a href="${esc(SITE.issues)}" target="_blank" rel="noopener">지금까지 남은 제안 보기</a><br>` : ""}
+          ${SITE.email ? `메일 앱이 열리지 않으면 [📋 내용 복사] 후 쓰시는 메일에서 <b>${esc(SITE.email)}</b> 로 보내 주세요. <button type="button" data-copy="${esc(SITE.email)}">주소 복사</button>` : ""}
+        </p>
+      </div>`;
+    fbSync();
+  };
+  const fbSync = () => {
+    const i = FB.item, m = FB.mode, body = $("#fbText").value;
+    FB.draft[i.url + "|" + m] = body;
+    const issue = fbEl.querySelector("[data-fb-issue]");
+    if (issue) issue.href = `${SITE.issues.replace(/\/$/, "")}/new?title=${encodeURIComponent(fbTitle(i, m))}&body=${encodeURIComponent(body)}`;
+    const mail = fbEl.querySelector("[data-fb-mail]");
+    if (mail) mail.href = `mailto:${SITE.email}?subject=${encodeURIComponent("[자료실] " + fbTitle(i, m))}&body=${encodeURIComponent(body)}`;
+  };
+  const copyText = async (text, btn) => {
+    try { await navigator.clipboard.writeText(text); }
+    catch { const t = document.createElement("textarea"); t.value = text; document.body.append(t); t.select(); document.execCommand("copy"); t.remove(); }
+    const old = btn.textContent; btn.textContent = "✓ 복사됨"; setTimeout(() => (btn.textContent = old), 1400);
+  };
+  const fbOpen = url => {
+    FB.item = ITEMS.find(i => i.url === url); if (!FB.item) return;
+    FB.mode = "idea"; fbRender();
+    if (fbEl.showModal) fbEl.showModal(); else fbEl.setAttribute("open", "");
+    $("#fbText").focus();
+  };
+  const fbClose = () => { if (fbEl.close) fbEl.close(); else fbEl.removeAttribute("open"); };
+
+  $("#list").addEventListener("click", e => {
+    const b = e.target.closest("[data-fb]"); if (b) fbOpen(b.dataset.fb);
+  });
+  fbEl.addEventListener("click", e => {
+    if (e.target === fbEl || e.target.closest("[data-fb-close]")) return fbClose();
+    const t = e.target.closest("[data-fb-mode]");
+    if (t) { FB.mode = t.dataset.fbMode; fbRender(); return; }
+    const c = e.target.closest("[data-fb-copy]");
+    if (c) return copyText($("#fbText").value, c);
+    const a = e.target.closest("[data-copy]");
+    if (a) return copyText(a.dataset.copy, a);
+  });
+  fbEl.addEventListener("input", e => { if (e.target.id === "fbText") fbSync(); });
 
   readHash(); render();
 })();
