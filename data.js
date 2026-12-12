@@ -13,7 +13,7 @@ const SITE = {
   email: "yoonhojiji@gmail.com",
   github: "https://github.com/unono915",
   issues: "https://github.com/unono915/class-archive/issues",   // 「제안」이 이슈로 쌓이는 곳 (비우면 이슈 단추를 숨김)
-  tagline: "정보교육 웹 자료 모음",           // 바닥글 첫 줄 « © 이름 · 여기 »
+  tagline: "자료 아카이브",           // 바닥글 첫 줄 « © 이름 · 여기 »
   hosting: "자료는 GitHub Pages(unono915.github.io)로 제공되며, 제안은 GitHub Issues에 기록됩니다.",
   license: "학교 수업 목적이면 자유롭게 쓰세요. 재배포·상업적 이용은 먼저 문의해 주세요.",
   newDays: 21,                             // 업데이트가 이 날수 안이면 NEW 표시
